@@ -1,11 +1,11 @@
-const ms = require("ms")      // Dichiaro la viariabile ms che è in un package
+const express = require('express');
+const app = express();
+const port = 3000;
 
-const durate = [500, 45000, 120000, 72000000, 1728000000]
+app.get('/', (req, res) => {
+  res.send('Bomboclat, wallahi (slado fish [slado dih])');
+});
 
-console.log("-" * 20 + "Conversione durate" + 20 * "-")
-
-durate.forEach((tempo) => {
-    const formatoBreve = ms(tempo);
-    const formatoEsteso = ms(tempo, {long:true});
-    console.log(`${tempo} ms -> ${formatoBreve} (${formatoEsteso})`);
-})
+app.listen(port, () => {
+  console.log(`Applicazione di test in ascolto sulla porta ${port}`);
+});
