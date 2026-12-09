@@ -1,11 +1,19 @@
-const express = require('express');
-const app = express();
-const port = 3000;
+import figlet from 'figlet';
+import chalk from 'chalk';
 
-app.get('/', (req, res) => {
-  res.send('Bomboclat, wallahi (slado fish [slado dih])');
-});
+chalk.level = 1;
 
-app.listen(port, () => {
-  console.log(`Applicazione di test in ascolto sulla porta ${port}`);
+figlet('Chill Mode ON', {
+    font: 'Slant',
+}, function(err, data) {
+    if (err) {
+        console.error(err);
+        return;
+    }
+
+    // Colora ogni singola riga generata da figlet
+    const coloredData = data.split('\n').map(line => chalk.cyan(line)).join('\n');
+    
+    console.log(coloredData);
+    console.log(chalk.green('\n✨ Prenditi una pausa e goditi il momento! ✨'));
 });
